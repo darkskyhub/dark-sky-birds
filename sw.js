@@ -1,4 +1,4 @@
-const CACHE = "dark-sky-birds-v20260930";
+const CACHE = "dark-sky-birds-v20261008";
 
 self.addEventListener("install", (event) => {
   event.waitUntil(precache());
