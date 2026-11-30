@@ -1,16 +1,32 @@
 {
   "name": "Dark Sky Birds",
   "short_name": "Birds",
+  "id": "/dark-sky-birds/",
+  "start_url": "/dark-sky-birds/",
+  "scope": "/dark-sky-birds/",
   "description": "Birds of the Warrumbungle Mountains and the Pilliga Forest.",
-  "start_url": "./",
-  "scope": "./",
   "display": "standalone",
   "background_color": "#0B1520",
   "theme_color": "#0B1520",
   "lang": "en-AU",
   "icons": [
-    { "src": "./icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
-    { "src": "./icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
-    { "src": "./icon-180.png", "sizes": "180x180", "type": "image/png", "purpose": "any" }
+    {
+      "src": "/dark-sky-birds/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/dark-sky-birds/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/dark-sky-birds/icon-180.png",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "any"
+    }
   ]
 }

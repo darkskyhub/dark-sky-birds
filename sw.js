@@ -1,4 +1,15 @@
-const CACHE = "dark-sky-birds-v20261008";
+const CACHE = "dark-sky-birds-v20261130a";
+const CACHE_PREFIX = "dark-sky-birds-"; // only ever touch this app's own caches
+
+function scopePath() {
+  const p = new URL(self.registration.scope).pathname;
+  return p.endsWith("/") ? p : `${p}/`;
+}
+
+async function matchOwn(request, options) {
+  const cache = await caches.open(CACHE);
+  return cache.match(request, options);
+}
 
 self.addEventListener("install", (event) => {
   event.waitUntil(precache());
@@ -8,7 +19,7 @@ self.addEventListener("install", (event) => {
 self.addEventListener("activate", (event) => {
   event.waitUntil(
     caches.keys().then((keys) =>
-      Promise.all(keys.filter((key) => key !== CACHE).map((key) => caches.delete(key))),
+      Promise.all(keys.filter((key) => key.startsWith(CACHE_PREFIX) && key !== CACHE).map((key) => caches.delete(key))),
     ),
   );
   self.clients.claim();
@@ -19,6 +30,7 @@ self.addEventListener("fetch", (event) => {
   if (req.method !== "GET") return;
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
+  if (!url.pathname.startsWith(scopePath())) return; // never touch another app's paths
 
   const path = url.pathname;
   const isStatic =
@@ -84,7 +96,7 @@ async function safePut(cache, url) {
 }
 
 async function cacheFirst(req) {
-  const cached = await caches.match(req);
+  const cached = await matchOwn(req);
   if (cached) return cached;
   try {
     const res = await fetch(req);
@@ -110,14 +122,14 @@ async function networkFirst(req) {
     }
     return res;
   } catch {
-    const cached = await caches.match(req);
+    const cached = await matchOwn(req);
     if (cached) return cached;
     if (req.mode === "navigate") {
       const shell =
-        (await caches.match(new URL("./index.html", self.location.href))) ||
-        (await caches.match(new URL("./", self.location.href)));
+        (await matchOwn(new URL("./index.html", self.location.href))) ||
+        (await matchOwn(new URL("./", self.location.href)));
       if (shell) return shell;
-      const offline = await caches.match(new URL("./offline.html", self.location.href));
+      const offline = await matchOwn(new URL("./offline.html", self.location.href));
       if (offline) return offline;
     }
     return new Response(
