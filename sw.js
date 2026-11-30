@@ -1,4 +1,4 @@
-const CACHE = "dark-sky-birds-v20261130a";
+const CACHE = "dark-sky-birds-v20261130b";
 const CACHE_PREFIX = "dark-sky-birds-"; // only ever touch this app's own caches
 
 function scopePath() {
