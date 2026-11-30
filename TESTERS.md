@@ -5,8 +5,6 @@
 
 GitHub Pages (stable tester link): https://darkskyhub.github.io/dark-sky-birds/
 
-Live build behind that page: https://onyx-island-dune-moon.grok.me/
-
 Repo: https://github.com/darkskyhub/dark-sky-birds
 
 Home-screen name: Birds.
@@ -38,6 +36,6 @@ Species list: [catalogue.csv](./catalogue.csv)
 
 ## Please do not treat as a public launch
 
-This is a tester pass. Crystal Kingdom is the town desk later. National Parks and Wildlife Service (NPWS) Discovery Centres own the trails. Do not post the grok.me address on Facebook as the public home. Use the GitHub Pages address when you need a stable link.
+This is a tester pass. Crystal Kingdom is the town desk later. National Parks and Wildlife Service (NPWS) Discovery Centres own the trails. Use the GitHub Pages address when you need a stable link.
 
 Mark Osmond  Dark Sky Hub  20 September 2026
